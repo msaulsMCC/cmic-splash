@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowfall Preview | Martin Concrete</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Arial, sans-serif; }
+        .hero { position: relative; width: 100vw; height: 100vh; overflow: hidden; background: #000; }
+        .background-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .video-shade { position: absolute; inset: 0; z-index: 5; background: rgba(0, 0, 0, 0.2); pointer-events: none; }
+        .brand { position: absolute; top: 50%; left: 50%; z-index: 10; transform: translate(-50%, -50%); pointer-events: none; }
+        .brand img { display: block; width: clamp(220px, 35vw, 520px); max-width: 85vw; max-height: 70vh; object-fit: contain; }
+        .preview-control { position: absolute; right: 18px; bottom: 18px; z-index: 30; padding: 11px 15px; border: 0; border-radius: 8px; background: #f58220; color: #fff; font-size: 14px; cursor: pointer; }
+        .preview-control:hover { background: #d96b10; }
+    </style>
+</head>
+<body>
+    <main class="hero" id="hero">
+        <video class="background-video" autoplay muted loop playsinline preload="auto">
+            <source src="martin-background.mp4" type="video/mp4">
+        </video>
+        <div class="video-shade"></div>
+        <div class="brand">
+            <img src="Martin_Badge_Santa.png" alt="Martin Concrete Santa badge">
+        </div>
+        <button class="preview-control" id="snowToggle" type="button">Start snowfall</button>
+    </main>
+    <script src="snow.js"></script>
+    <script>
+        const snowToggle = document.getElementById("snowToggle");
+        let snowIsOn = false;
+        snowToggle.addEventListener("click", function () {
+            snowIsOn = !snowIsOn;
+            if (snowIsOn) {
+                window.MartinSnow.start();
+                snowToggle.textContent = "Stop snowfall";
+            } else {
+                window.MartinSnow.stop();
+                snowToggle.textContent = "Start snowfall";
+            }
+        });
+    </script>
+</body>
+</html>
