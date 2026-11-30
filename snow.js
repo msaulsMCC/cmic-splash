@@ -80,6 +80,29 @@
         });
     }
 
+    function settleSnow() {
+        const maxSlope = 1.8;
+        const movePerFrame = 0.3;
+
+        for (let index = 1; index < snowDepth.length; index += 1) {
+            const difference = snowDepth[index] - snowDepth[index - 1];
+            if (difference > maxSlope) {
+                const transfer = Math.min(movePerFrame, (difference - maxSlope) / 2);
+                snowDepth[index] -= transfer;
+                snowDepth[index - 1] += transfer;
+            }
+        }
+
+        for (let index = snowDepth.length - 2; index >= 0; index -= 1) {
+            const difference = snowDepth[index] - snowDepth[index + 1];
+            if (difference > maxSlope) {
+                const transfer = Math.min(movePerFrame, (difference - maxSlope) / 2);
+                snowDepth[index] -= transfer;
+                snowDepth[index + 1] += transfer;
+            }
+        }
+    }
+
     function drawSnowbank() {
         if (!snowDepth.length || !snowDepth.some(function (depth) { return depth > 0; })) return;
 
@@ -179,7 +202,7 @@
             drawFlake(flake);
         });
 
-        context.globalAlpha = 1;
+        context.globalAlpha = 1; settleSnow();
         drawSnowbank();
         animationFrame = requestAnimationFrame(animate);
     }
