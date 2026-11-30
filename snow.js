@@ -3,7 +3,7 @@
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
     const segmentWidth = 7;
-    const maxSnowDepth = 34;
+    
 
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.position = "absolute";
@@ -70,7 +70,7 @@
         const center = Math.max(0, Math.min(snowDepth.length - 1, Math.floor(x / segmentWidth)));
         const amount = 0.25 + size * 0.18;
         const spread = [0.12, 0.32, 1, 0.32, 0.12];
-        const depthLimit = Math.min(maxSnowDepth, height * 0.08);
+        const depthLimit = height;
 
         spread.forEach(function (weight, offset) {
             const index = center + offset - 2;
