@@ -118,7 +118,6 @@
         }
     </style>
 </head>
-
 <body>
     <main class="hero" id="hero">
         <video class="background-video" autoplay muted loop playsinline preload="auto">
@@ -128,11 +127,8 @@
         <div class="video-shade"></div>
 
         <div class="brand" id="martinBrand">
-            <img
-                class="brand-logo"
-                src="Martin_Badge_Santa.png"
-                alt="Martin Concrete">
-        </div> 
+            <img class="brand-logo" src="Martin_Badge_Santa.png" alt="Martin Concrete">
+        </div>
 
         <a class="site-link"
            href="https://www.martinconcrete.com/"
@@ -147,6 +143,7 @@
         </label>
     </main>
 
+    <script src="snow.js"></script>
     <script>
     (function () {
         const hero = document.getElementById("hero");
@@ -176,8 +173,8 @@
             y = (heroBox.height - brandBox.height) / 2;
 
             brand.classList.add("is-bouncing");
-            brand.style.left = `${x}px`;
-            brand.style.top = `${y}px`;
+            brand.style.left = x + "px";
+            brand.style.top = y + "px";
             previousTime = null;
         }
 
@@ -222,8 +219,8 @@
                 velocityY = -Math.abs(velocityY);
             }
 
-            brand.style.left = `${x}px`;
-            brand.style.top = `${y}px`;
+            brand.style.left = x + "px";
+            brand.style.top = y + "px";
             animationFrame = requestAnimationFrame(animate);
         }
 
@@ -234,6 +231,7 @@
 
             prepareBounce();
             animationFrame = requestAnimationFrame(animate);
+            window.MartinSnow.start();
         }
 
         function stopBounce() {
@@ -244,6 +242,7 @@
 
             previousTime = null;
             centerLogo();
+            window.MartinSnow.stop();
         }
 
         toggle.addEventListener("change", function () {
@@ -268,6 +267,7 @@
             startBounce();
         } else {
             centerLogo();
+            window.MartinSnow.stop();
         }
     })();
     </script>
